@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" class="studio-html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0e27">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Voice Studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230a0e27'/%3E%3Cpath d='M32 46C16 34 14 24 21 19c5-3 9 0 11 4 2-4 6-7 11-4 7 5 5 15-11 27z' fill='%23e7c27a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/voice.css">
+</head>
+<body class="studio-page">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="glow-warm" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <main class="studio">
+    <header class="studio-head">
+      <p class="eyebrow">Creator tools</p>
+      <h1 class="title sm">Voice Studio</h1>
+      <p class="lede">Record or upload the message she will hear. This page is just for you.</p>
+      <a class="back-link" href="index.html">&larr; Back to the experience</a>
+    </header>
+
+    <section class="card" aria-labelledby="rec-h">
+      <h2 id="rec-h">Record with your microphone</h2>
+      <p class="hint">You'll be asked for permission first. Nothing is recorded until you press the button, and nothing leaves this device.</p>
+      <div class="meter" aria-hidden="true"><i id="meter-fill"></i></div>
+      <div class="rec-row">
+        <button class="btn rec" id="rec-start" type="button">Start recording</button>
+        <button class="btn ghost" id="rec-pause" type="button" hidden>Pause</button>
+        <button class="btn primary" id="rec-stop" type="button" hidden>Stop &amp; listen</button>
+        <span class="rec-timer" id="rec-timer" aria-live="off">0:00</span>
+      </div>
+      <p class="status" id="rec-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="up-h">
+      <h2 id="up-h">Or upload a file</h2>
+      <p class="hint">MP3, M4A, WAV, OGG or WebM. A Voice Memo recorded on your phone works great.</p>
+      <label class="file-btn btn ghost" id="file-label">
+        Choose an audio file
+        <input type="file" id="file-input" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.oga,.opus,.webm,.mp4,.flac,.caf">
+      </label>
+      <p class="status" id="up-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" id="card-preview" aria-labelledby="pv-h" hidden>
+      <h2 id="pv-h">Listen back</h2>
+      <div id="studio-player"></div>
+      <dl class="meta" id="meta">
+        <dt>Source</dt><dd id="m-source">–</dd>
+        <dt>Format</dt><dd id="m-format">–</dd>
+        <dt>Size</dt><dd id="m-size">–</dd>
+        <dt>Length</dt><dd id="m-length">…</dd>
+      </dl>
+      <p class="compat" id="compat"></p>
+      <div class="actions">
+        <button class="btn primary small" id="dl-original" type="button">Download original</button>
+        <button class="btn ghost small" id="dl-wav" type="button">Download as WAV (plays everywhere)</button>
+        <a class="btn ghost small" id="try-link" href="index.html?preview=voice" style="text-decoration:none;display:inline-flex;align-items:center">Try it in the experience</a>
+        <button class="btn ghost small" id="discard" type="button">Remove &amp; start over</button>
+      </div>
+      <p class="status" id="pv-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card publish" aria-labelledby="pub-h">
+      <h2 id="pub-h">How to publish it for her</h2>
+      <p class="hint">Whatever you record or upload here is kept automatically on <em>this device only</em> so you can test it. For her to hear it on her own phone:</p>
+      <ol>
+        <li>Press <strong>Download original</strong> (or the WAV, if you want it to play on every device).</li>
+        <li>Put the file in the project's <code>assets/audio/</code> folder and name it <code>voice-message.mp3</code>, <code>.m4a</code>, <code>.wav</code>, <code>.webm</code> or <code>.ogg</code>.</li>
+        <li>Deploy the site again. The experience finds the file by itself.</li>
+      </ol>
+    </section>
+  </main>
+
+  <script src="js/sky.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/audio-utils.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/studio.js"></script>
+</body>
+</html>

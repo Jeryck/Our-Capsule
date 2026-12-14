@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0e27">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230a0e27'/%3E%3Cpath d='M32 46C16 34 14 24 21 19c5-3 9 0 11 4 2-4 6-7 11-4 7 5 5 15-11 27z' fill='%23e7c27a'/%3E%3C/svg%3E">
+  <title>A Little Message From My Heart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/voice.css">
+  <link rel="stylesheet" href="css/scenes.css">
+  <link rel="stylesheet" href="css/reactions.css">
+  <link rel="stylesheet" href="css/review.css">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="glow-warm" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar" hidden>
+    <span class="brand">A Little Message From My Heart</span>
+    <ol class="steps" id="steps" aria-label="Progress"></ol>
+  </header>
+
+  <main id="stage">
+
+    <!-- WELCOME -->
+    <section class="screen is-active" data-screen="welcome" aria-labelledby="welcome-title">
+      <div class="moon" aria-hidden="true"><span class="crater c1"></span><span class="crater c2"></span><span class="crater c3"></span></div>
+
+      <svg class="constellation" viewBox="0 0 200 180" aria-hidden="true">
+        <path id="heart-path" class="c-line" d="M100 160 C 40 112, 18 78, 36 46 C 52 20, 88 24, 100 54 C 112 24, 148 20, 164 46 C 182 78, 160 112, 100 160 Z"/>
+        <g class="c-stars">
+          <circle cx="100" cy="160" r="2.4"/><circle cx="68" cy="132" r="1.6"/><circle cx="40" cy="96" r="1.8"/>
+          <circle cx="36" cy="46" r="2.4"/><circle cx="64" cy="26" r="1.6"/><circle cx="100" cy="54" r="2.4"/>
+          <circle cx="136" cy="26" r="1.6"/><circle cx="164" cy="46" r="2.4"/><circle cx="160" cy="96" r="1.8"/>
+          <circle cx="132" cy="132" r="1.6"/>
+        </g>
+      </svg>
+
+      <div class="welcome-copy">
+        <p class="eyebrow" id="welcome-eyebrow"></p>
+        <h1 id="welcome-title" class="title"></h1>
+        <p class="lede" id="welcome-lede"></p>
+        <button class="seal-btn" id="seal-btn" type="button" aria-label="Break the seal to begin">
+          <span class="seal" aria-hidden="true"><span class="seal-heart">♥</span></span>
+          <span class="seal-label" id="seal-label"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- REACTIONS (consent) -->
+    <section class="screen" data-screen="reactions" aria-labelledby="rx-title">
+      <div class="rx-wrap">
+        <p class="eyebrow" id="rx-eyebrow"></p>
+        <h2 id="rx-title" class="h2"></h2>
+        <p class="lede" id="rx-lede"></p>
+        <ul class="rx-points" id="rx-points"></ul>
+        <p class="rx-hint" id="rx-hint" hidden></p>
+        <div class="rx-actions" id="rx-actions">
+          <button class="btn primary" id="rx-combined" type="button" hidden>Share this page and my camera</button>
+          <button class="btn ghost" id="rx-camera" type="button" hidden>Camera and microphone</button>
+          <button class="btn ghost" id="rx-audio" type="button" hidden>Microphone only</button>
+          <button class="btn ghost" id="rx-skip" type="button">Continue without recording</button>
+        </div>
+        <p class="rx-status" id="rx-status" role="status" aria-live="polite" hidden></p>
+      </div>
+    </section>
+
+    <!-- QUESTIONS -->
+    <section class="screen" data-screen="questions" aria-labelledby="q-prompt">
+      <div class="qwrap">
+        <div class="q-progress" aria-live="polite">
+          <span id="q-count">Question 1 of 4</span>
+          <div class="q-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="q-bar-fill"></i></div>
+        </div>
+        <article class="letter-card" id="letter-card">
+          <div class="flap" aria-hidden="true"></div>
+          <div class="paper">
+            <p class="salutation">My dearest,</p>
+            <h2 id="q-prompt" class="q-prompt"></h2>
+            <label class="sr-only" for="q-input">Your answer</label>
+            <textarea id="q-input" class="q-input" rows="5" maxlength="1500" autocomplete="off"></textarea>
+            <div class="q-actions">
+              <button class="btn ghost" id="q-back" type="button">Back</button>
+              <button class="btn primary" id="q-next" type="button" disabled>Next</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VOICE -->
+    <section class="screen" data-screen="voice" aria-labelledby="voice-title">
+      <div class="voice-wrap">
+        <p class="eyebrow" id="voice-eyebrow"></p>
+        <h2 id="voice-title" class="h2"></h2>
+
+        <div class="env-stage" id="env-stage">
+          <button class="envelope" id="envelope" type="button" aria-label="Open the envelope to hear my voice message">
+            <span class="env-back" aria-hidden="true"></span>
+            <span class="env-letter" aria-hidden="true"></span>
+            <span class="env-front" aria-hidden="true"></span>
+            <span class="env-flap" aria-hidden="true"></span>
+            <span class="seal sm" aria-hidden="true"><span class="seal-heart">♥</span></span>
+          </button>
+          <p class="env-hint" id="env-hint"></p>
+        </div>
+
+        <div class="player-slot" id="player-slot" hidden></div>
+        <p class="voice-note" id="voice-note" hidden></p>
+        <button class="btn primary" id="voice-continue" type="button" hidden></button>
+      </div>
+    </section>
+
+    <!-- LETTER -->
+    <section class="screen" data-screen="letter" aria-labelledby="letter-title">
+      <div class="bloom" aria-hidden="true"></div>
+      <div class="letter-wrap" id="letter-wrap">
+        <p class="eyebrow" id="letter-eyebrow"></p>
+        <h2 id="letter-title" class="h2"></h2>
+
+        <div class="env-stage" id="letter-stage">
+          <button class="envelope cream" id="letter-envelope" type="button" aria-label="Open the envelope to read my letter">
+            <span class="env-back" aria-hidden="true"></span>
+            <span class="env-letter" aria-hidden="true"></span>
+            <span class="env-front" aria-hidden="true"></span>
+            <span class="env-flap" aria-hidden="true"></span>
+            <span class="twine" aria-hidden="true"></span>
+            <span class="seal sm" aria-hidden="true"><span class="seal-heart">♥</span></span>
+          </button>
+          <p class="env-hint" id="letter-hint"></p>
+        </div>
+
+        <article class="letter-sheet" id="letter-sheet" hidden>
+          <div class="sheet-paper" id="sheet-paper" tabindex="0" role="group" aria-label="Love letter. Press Enter to show the whole letter at once.">
+            <div class="ls-body" id="ls-body"></div>
+            <span class="seal ls-seal" aria-hidden="true"><span class="seal-heart">♥</span></span>
+          </div>
+        </article>
+
+        <button class="btn primary" id="letter-continue" type="button" hidden></button>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="screen" data-screen="gallery" aria-labelledby="gallery-title">
+      <div class="gallery-wrap">
+        <p class="eyebrow" id="gallery-eyebrow"></p>
+        <h2 id="gallery-title" class="h2"></h2>
+
+        <div class="filmstrip" id="filmstrip">
+          <button class="film-nav prev" id="film-prev" type="button" aria-label="Previous photo">&#8249;</button>
+          <div class="film-track" id="film-track" role="list" tabindex="0" aria-label="Our photographs"></div>
+          <button class="film-nav next" id="film-next" type="button" aria-label="Next photo">&#8250;</button>
+        </div>
+        <p class="film-count" id="film-count" aria-hidden="true"></p>
+        <p class="film-hint" id="film-hint"></p>
+        <p class="voice-note" id="gallery-note" hidden></p>
+
+        <button class="btn primary" id="gallery-continue" type="button"></button>
+      </div>
+    </section>
+
+    <!-- FINAL MESSAGE + DONE (sends everything when she presses Done) -->
+    <section class="screen" data-screen="review" aria-labelledby="rv-title">
+      <div class="rv-wrap rv-final">
+        <div class="moon small" aria-hidden="true"></div>
+        <p class="eyebrow" id="rv-eyebrow"></p>
+        <h2 id="rv-title" class="title"></h2>
+        <p class="lede" id="rv-lede"></p>
+        <p class="rv-fine" id="rv-fine"></p>
+        <div class="rv-progress" id="rv-progress" hidden>
+          <div class="rv-bar" id="rv-barwrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Upload progress"><i id="rv-bar"></i></div>
+          <p id="rv-phase" aria-live="polite"></p>
+        </div>
+        <p class="rx-status err" id="rv-error" role="alert" hidden></p>
+        <div class="rv-actions">
+          <button class="btn primary" id="rv-send" type="button">Done</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENDING -->
+    <section class="screen" data-screen="ending" aria-labelledby="ending-title">
+      <div class="ending">
+        <div class="moon small" aria-hidden="true"></div>
+        <h2 id="ending-title" class="title"></h2>
+        <p class="lede" id="ending-sub"></p>
+        <div class="rv-sealed" id="end-sealed" hidden>
+          <p id="end-archive"></p>
+          <button class="btn ghost" id="end-backup" type="button">Download a backup</button>
+        </div>
+        <div class="rx-finishing" id="rx-finishing" hidden>
+          <p>Finishing your recording…</p>
+          <button class="btn ghost" id="rx-finish-now" type="button">Stop recording now</button>
+        </div>
+        <div class="rx-results" id="rx-results" hidden>
+          <p id="rx-summary"></p>
+          <ul class="rx-list" id="rx-list"></ul>
+        </div>
+        <button class="btn ghost" id="restart" type="button">Return to the beginning</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Recording badge: always visible while anything is recording -->
+  <div class="rx-ui" id="rec-ui" hidden>
+    <button class="rx-pill" id="rec-pill" type="button" aria-expanded="false" aria-controls="rec-panel">
+      <i class="rx-dot" aria-hidden="true"></i><span id="rec-label">Recording</span><time id="rec-time">0:00</time>
+    </button>
+    <div class="rx-panel" id="rec-panel" role="group" aria-label="Recording controls" hidden>
+      <p class="rx-msg" id="rec-msg"></p>
+      <div class="rx-btns" id="rec-btns"></div>
+    </div>
+  </div>
+  <div class="rx-selfview" id="selfview" hidden title="Tap to hide your preview"><video id="sv-video" muted playsinline autoplay></video></div>
+  <p class="sr-only" id="rec-live" role="status" aria-live="polite"></p>
+
+  <!-- Photo viewer (outside the screens so it always covers the whole viewport) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <p class="lb-count" id="lb-count" aria-live="polite"></p>
+    <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="Close photo viewer">&times;</button>
+    <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="Previous photo">&#8249;</button>
+    <figure class="lb-fig" id="lb-fig">
+      <img class="lb-img" id="lb-img" alt="" draggable="false">
+      <figcaption class="lb-cap" id="lb-cap"></figcaption>
+    </figure>
+    <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="Next photo">&#8250;</button>
+  </div>
+
+  <noscript><p style="padding:2rem;color:#fff;text-align:center">This little capsule needs JavaScript to open.</p></noscript>
+  <script src="js/config.js"></script>
+  <script src="js/sky.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/eventlog.js"></script>
+  <script src="js/audio-utils.js"></script>
+  <script src="js/recorder.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/envelope.js"></script>
+  <script src="js/letter.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/archive.js"></script>
+  <script src="js/uploader.js"></script>
+  <script src="js/reactions.js"></script>
+  <script src="js/review.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
